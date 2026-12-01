@@ -500,7 +500,7 @@ html.dark .bind { background: #2c2c2b; border-color: #444; color: #e9e9e7; } htm
 .device.thud-dn { animation: thudDn .42s cubic-bezier(.2,.9,.3,1); } .device.thud-up { animation: thudUp .42s cubic-bezier(.2,.9,.3,1); }
 @media (prefers-reduced-motion: reduce) { .device.thud-dn, .device.thud-up { animation: none; } }
 
-body.local-ok .nosrv { display: none !important; }
+body.local-ok .nosrv, body.tab-ok .nosrv { display: none !important; }
 .ytfile { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; } .ytfile .sub { margin: 0; font-size: 12px; } .ytfile .ytown { flex: 1 1 100%; line-height: 1.4; }
 .ytblock { margin-top: 10px; border: 1px solid var(--or); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.4; background: rgba(255,90,31,.08); } .ytblock b { color: var(--or); } .ytblock .btn { margin-top: 8px; }
 
@@ -784,7 +784,7 @@ body:has(#libCard.on, #panCard.on) #scrFloat:not(.big) { display: none; }
     <button class="tb" data-tool="fin" title="fade in: liga uma linha na tela para arrastar (de novo: tira)"><i class="fa-solid fa-signal"></i><small>IN</small></button>
     <button class="tb" data-tool="fout" title="fade out: liga uma linha na tela para arrastar (de novo: tira)"><i class="fa-solid fa-signal fa-flip-horizontal"></i><small>OUT</small></button>
     <button class="tb" data-tool="undo" title="desfazer (Cmd/Ctrl+Z)"><i class="fa-solid fa-rotate-left"></i></button><button class="tb" data-tool="redo" title="refazer (Cmd/Ctrl+Y)"><i class="fa-solid fa-rotate-right"></i></button>
-    <button class="tb stb" data-srv data-tool="stems" title="extrair bateria, baixo, voz e o resto do som do pad (entre IN e OUT; com 6 instrumentos: guitarra e piano também) para ouvir e escolher para onde vai cada um"><i class="fa-solid fa-layer-group"></i><span>extrair instrumentos</span></button>
+    <button class="tb stb" data-srv="stems" data-tool="stems" title="extrair bateria, baixo, voz e o resto do som do pad (entre IN e OUT; com 6 instrumentos: guitarra e piano também) para ouvir e escolher para onde vai cada um"><i class="fa-solid fa-layer-group"></i><span>extrair instrumentos</span></button>
   </div>
   <div class="grp" id="tChop"><span class="lbl">FATIAS</span>
     <select id="chopN" title="em quantas partes"><option>4</option><option>8</option><option selected>12</option><option>16</option><option>24</option><option>32</option></select>
@@ -802,7 +802,7 @@ body:has(#libCard.on, #panCard.on) #scrFloat:not(.big) { display: none; }
     <button class="tb" data-tool="load" title="carregar um áudio no pad (ou solte o arquivo num pad)"><i class="fa-solid fa-folder-open"></i></button>
     <button class="tb" data-tool="wav" title="baixar o som do pad em WAV"><i class="fa-solid fa-download"></i></button>
     <button class="tb ytb libb" data-tool="lib" title="biblioteca de sons"><i class="fa-solid fa-book-open"></i><span>biblioteca</span></button>
-    <button class="tb ytb" data-tool="yt" title="trazer um trecho de um vídeo (YouTube, Instagram ou um arquivo seu)"><i class="fa-brands fa-youtube"></i><span data-srv>importar do YouTube</span><span class="nosrv">importar vídeo</span></button>
+    <button class="tb ytb" data-tool="yt" title="trazer um trecho de um vídeo (YouTube, Instagram ou um arquivo seu)"><i class="fa-brands fa-youtube"></i><span data-srv="yt">importar do YouTube</span><span class="nosrv">importar vídeo</span></button>
   </div>
   <input type="file" id="file" accept="audio/*" hidden>
   </aside>
@@ -901,12 +901,12 @@ body:has(#libCard.on, #panCard.on) #scrFloat:not(.big) { display: none; }
   <div class="ytd-in">
     <div class="ytd-h"><i class="fa-brands fa-youtube"></i><b>Samples do YouTube</b><span style="flex:1"></span><button class="ytd-x" id="ytClose" title="Fechar"><i class="fa-solid fa-xmark"></i></button></div>
     <div class="ytd-s">
-      <div class="row" data-srv style="gap:8px;align-items:flex-end">
+      <div class="row" data-srv="yt" style="gap:8px;align-items:flex-end">
         <label class="f" style="flex:1 1 auto"><span>link do vídeo</span><input class="inp" id="ytUrl" placeholder="link do YouTube ou do Instagram (reel ou post)" style="width:100%"></label>
         <button class="btn" id="ytFind"><i class="fa-solid fa-magnifying-glass"></i>Buscar</button>
       </div>
       <div class="eyesld" id="ytEyes" hidden><span class="e"><i></i></span><span class="e"><i></i></span><span id="ytEyesT">carregando o vídeo…</span></div>
-      <div class="ythist" id="ytHist" data-srv></div>
+      <div class="ythist" id="ytHist" data-srv="yt"></div>
       <div class="ytfile"><button class="btn l" id="ytFileB"><i class="fa-solid fa-film"></i>Enviar um vídeo seu</button><span class="sub">mp4 ou mov · fica só no seu navegador</span><input type="file" id="ytFile" accept="video/*,audio/*" hidden><p class="sub ytown">Se o vídeo é seu ou você tem autorização do autor, envie o arquivo do vídeo aqui, ou grave um "áudio próximo" pelo microfone 😏</p></div>
       <div class="ytblock" id="ytBlock" hidden></div>
     </div>
@@ -938,7 +938,7 @@ body:has(#libCard.on, #panCard.on) #scrFloat:not(.big) { display: none; }
       <div class="ytd-b">
         <div class="pair three"><button class="btn o" id="ytClip" title="o trecho escolhido vai inteiro para o pad selecionado"><i class="fa-solid fa-download"></i>Trazer para o pad <span id="ytPad"></span></button>
         <button class="btn" id="ytSlice" title="o trecho cortado nos ataques, um pedaço em cada um dos 12 pads do grupo selecionado"><i class="fa-solid fa-table-cells"></i>Fatiar no grupo <span id="ytGrp"></span></button>
-        <button class="btn" data-srv id="ytStems" title="bateria, baixo, voz e o resto do trecho (com 6 instrumentos: guitarra e piano também), cada um numa faixa para ouvir e escolher com calma"><i class="fa-solid fa-layer-group"></i>Extrair instrumentos</button></div>
+        <button class="btn" data-srv="stems" id="ytStems" title="bateria, baixo, voz e o resto do trecho (com 6 instrumentos: guitarra e piano também), cada um numa faixa para ouvir e escolher com calma"><i class="fa-solid fa-layer-group"></i>Extrair instrumentos</button></div>
         <div class="stq" data-srv></div>
         <div class="ytx" id="ytX" hidden></div>
       </div>
@@ -1148,7 +1148,11 @@ body:has(#libCard.on, #panCard.on) #scrFloat:not(.big) { display: none; }
    12 pads; hold a pad to record into it; a screen that edits, cuts, slices; KEYS in scales; effects on a fader; a map of
    shortcuts for the computer's keys and the FM-1's */
 const ONLINE = !!window.SAMPLER_ONLINE;
-let API = ONLINE ? null : '';   // (the user) where serve.py answers: the hub itself, or (online) the Mac's own one when it runs — the local engine
+let API = ONLINE ? null : '';
+const STEMS_SITE = window.SAMPLER_STEMS || null;   // (the user) the published site separates on its own server when the Mac's engine isn't there
+const TABCAP = ONLINE && !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) && !!window.chrome && !/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);   // (the user) YouTube on the site: its own player, the stretch taken from this tab's sound
+const onSite = () => API == null && !!STEMS_SITE, ssrv = (p) => onSite() ? STEMS_SITE + p.replace(/^\/__stems/, '') : srv(p), sfile = (p) => /^\/api\//.test(p) ? p : srv(p);
+const stemsNo = () => onSite() ? T('A separação está indisponível agora. Tente de novo mais tarde.') : 'o Demucs não está instalado neste Mac (~/.local/share/fm1-stems)';   // (the user) where serve.py answers: the hub itself, or (online) the Mac's own one when it runs — the local engine
 const srv = (p) => (API || '') + p;   // (the user) the copy on the FTP: no serve.py there (no YouTube, no splitting); the sounds' list is sons/sons.json
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -2757,17 +2761,50 @@ async function busy(btn, fn) {
 const ytEyes = (on, txt) => { $('#ytEyes').hidden = !on; if (txt) $('#ytEyesT').textContent = T(txt); const b = $('#ytFind'); b.innerHTML = on ? `<i class="fa-solid fa-magnifying-glass"></i>${T('Buscando…')}` : `<i class="fa-solid fa-magnifying-glass"></i>${T('Buscar')}`; b.classList.toggle('on', !!on); };   // (the user) the key says it is searching
 async function ytFind() {
   const url = $('#ytUrl').value.trim(); if (!url) return; const seq = ytFind.seq = (ytFind.seq || 0) + 1; ytFind.last = url; ytEyes(true, 'carregando o vídeo…'); ytStat('');
-  try { const r = await fetch(srv('/__yt/info?url=') + encodeURIComponent(url)), j = await r.json(); if (seq !== ytFind.seq) return; ytEyes(false); if (j.error) throw new Error(j.error);
+  try { const r = API == null ? null : await fetch(srv('/__yt/info?url=') + encodeURIComponent(url)), j = r ? await r.json() : ytTabInfo(url); if (seq !== ytFind.seq) return; ytEyes(false); if (j.error) throw new Error(j.error);
     if (YTS.url !== url) { ytxStop(); YTX.st = []; YTX.key = ''; ytxUI(); }   // (another video: the old instruments go)
     YTS.url = url; YTS.info = j; YTS.local = null; $('#ytBlock').hidden = true; YTS.peaks = null; YTT.t = null; YTS.v = null; ytWave(); YTS.a = 0; YTS.b = Math.min(30, j.duration || 30); if (ytFind.pre) { YTS.a = ytFind.pre.a; YTS.b = ytFind.pre.b; ytFind.pre = null; }
-    fetch(srv('/__yt/peaks?url=') + encodeURIComponent(url) + '&n=600').then((r) => r.json()).then((pk) => { if (pk.peaks && YTS.info === j) { YTS.peaks = pk.peaks; ytWave(); } }).catch(() => {}); $('#ytBox').style.display = ''; $('#ytThumb').src = j.thumb; $('#ytTitle').textContent = j.title; ytLic(j.license); $('#ytMeta').textContent = (j.channel ? j.channel + ' · ' : '') + mmss(j.duration); ytStat(''); ytUI();
-  } catch (e) { if (seq !== ytFind.seq) return; ytEyes(false); if (/robô|bot|bloque|login|indispon|disponível|refused|recusou|403|429/i.test(e.message)) return ytBlocked(e.message); ytStat('não deu: ' + e.message + (location.port === '5217' ? '' : ' (abra pelo localhost:5217)'), 0, true); }
+    if (j.tab) YTS.peaks = new Array(600).fill(0.32); else fetch(srv('/__yt/peaks?url=') + encodeURIComponent(url) + '&n=600').then((r) => r.json()).then((pk) => { if (pk.peaks && YTS.info === j) { YTS.peaks = pk.peaks; ytWave(); } }).catch(() => {}); $('#ytBox').style.display = ''; $('#ytThumb').src = j.thumb; $('#ytTitle').textContent = j.title; ytLic(j.license); $('#ytMeta').textContent = (j.channel ? j.channel + ' · ' : '') + mmss(j.duration); ytStat(''); ytUI();
+  } catch (e) { if (seq !== ytFind.seq) return; ytEyes(false); if (/robô|bot|bloque|login|indispon|disponível|refused|recusou|403|429/i.test(e.message)) return ytBlocked(e.message); ytStat('não deu: ' + e.message + (location.port === '5217' || API == null ? '' : ' (abra pelo localhost:5217)'), 0, true); }
 }
 { const isYt = (s) => /(youtube\.com\/(watch|shorts|live)|youtu\.be\/|instagram\.com\/([\w.]+\/)?(reel|reels|p|tv)\/)/i.test(s), go = () => { const v = $('#ytUrl').value.trim(); if (isYt(v) && v !== ytFind.last) busy($('#ytFind'), ytFind); };
   $('#ytUrl').addEventListener('paste', () => setTimeout(go, 30)); $('#ytUrl').addEventListener('input', () => { clearTimeout(go.t); go.t = setTimeout(go, 700); }); }
 function ytStat(t, pct = 0, err) { $('#ytProg').style.display = t ? '' : 'none'; $('#ytStat').textContent = t; $('#ytStat').style.color = err ? 'var(--led)' : ''; $('#ytFill').style.width = pct + '%'; }
+function ytTabInfo(url) {   // (the user) no engine: only the video's id; its title and length come from the YouTube player itself
+  if (/instagram\.com/i.test(url)) throw new Error(T('o Instagram só funciona com o motor local no Mac'));
+  const m = url.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|live|embed)\/)([\w-]{11})/); if (!m) throw new Error(T('não reconheci esse link do YouTube'));
+  return { id: m[1], site: 'youtube', tab: true, title: 'YouTube', channel: '', duration: 0, thumb: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`, embed: true, license: '' };
+}
+addEventListener('message', (e) => { let h = ''; try { h = new URL(e.origin || 'http://x').hostname; } catch (er) {} if (!/youtube(-nocookie)?\.com$/.test(h) || e.source !== $('#ytFrame').contentWindow) return;
+  let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (er) { return; } const I = YTS.info, inf = d && d.info; if (!I || !I.tab || !inf) return;
+  if (inf.duration > 0 && !I.duration) { I.duration = inf.duration; YTS.v = null; if (YTS.b > I.duration || YTS.b === 30) YTS.b = Math.min(30, I.duration); YTS.a = Math.min(YTS.a, YTS.b - 0.1); $('#ytMeta').textContent = (I.channel ? I.channel + ' · ' : '') + mmss(I.duration); ytUI(); }
+  const vd = inf.videoData; if (vd && vd.title && I.title === 'YouTube') { I.title = vd.title; I.channel = vd.author || ''; $('#ytTitle').textContent = I.title; $('#ytMeta').textContent = (I.channel ? I.channel + ' · ' : '') + mmss(I.duration || 0); }
+  if (inf.playerState === 1 || inf.playerState === 3 || inf.playerState === 2) I.played = true; });
+async function ytTabClip() {   // (the user) the stretch heard from this tab: the YouTube player plays it and the tab's sound is recorded, nothing downloaded
+  const key = YTS.url + '|' + YTS.a + '|' + YTS.b, C = ytTabClip.c; if (C && C.key === key) return C.buf;
+  if (!TABCAP) throw new Error(T('para trazer um trecho do YouTube, use o Chrome ou o Edge no computador'));
+  ytStat(T('Escolha "Esta aba" e deixe ligado "Compartilhar o áudio da aba".'), 5);
+  let st; try { st = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, preferCurrentTab: true, selfBrowserSurface: 'include', systemAudio: 'exclude', surfaceSwitching: 'exclude' }); }
+  catch (e) { throw new Error(T('a autorização para ouvir a aba foi cancelada')); }
+  const end = () => st.getTracks().forEach((t) => t.stop()), at = st.getAudioTracks();
+  if (!at.length) { end(); throw new Error(T('o som da aba não veio: marque "Compartilhar o áudio da aba"')); }
+  try {
+    stopAll(); if (MT.playing) mtStop(); if (typeof BASE !== 'undefined' && BASE.on) baseStop();   // (only the video in what is recorded)
+    const dur = YTS.b - YTS.a, parts = [], rec = new MediaRecorder(new MediaStream(at), { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 256000 });
+    rec.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); }; const stopped = new Promise((r) => { rec.onstop = r; });
+    YTT.t = null; ytCmd('seekTo', [YTS.a, true]); ytCmd('playVideo'); ytOn = true; ytPPUI();
+    const t0 = performance.now(); while (!(YTT.t != null && YTT.t >= YTS.a - 0.05 && YTT.t < YTS.a + 1.5)) { if (performance.now() - t0 > 10000) throw new Error(T('o vídeo não começou a tocar (pode ter um anúncio): aperte o play e tente de novo')); await new Promise((r) => setTimeout(r, 40)); }
+    rec.start(); const r0 = performance.now(), lag = Math.max(0, ytNow() - YTS.a);
+    while (performance.now() - r0 < (dur - lag) * 1000 + 150) { const el = (performance.now() - r0) / 1000; ytStat(T('gravando o trecho do vídeo…') + ' ' + Math.min(dur, el + lag).toFixed(0) + ' / ' + dur.toFixed(0) + ' s', 10 + 85 * Math.min(1, el / dur)); await new Promise((r) => setTimeout(r, 200)); }
+    rec.stop(); ytCmd('pauseVideo'); await stopped;
+    let buf = await ac.decodeAudioData(await new Blob(parts, { type: 'audio/webm' }).arrayBuffer());
+    if (buf.duration > dur) buf = cut(buf, 0, Math.round(dur * buf.sampleRate));
+    ytTabClip.c = { key, buf }; return buf;
+  } finally { end(); }
+}
 async function ytAudio() {   // (the user) the chosen stretch as sound: cut here from a file of one's own, or brought from the link by the engine
   if (YTS.local) { const B = YTS.local.buf, a = Math.floor(YTS.a * B.sampleRate), b = Math.min(B.length, Math.ceil(YTS.b * B.sampleRate)); return cut(B, a, b); }
+  if (YTS.info && YTS.info.tab) return ytTabClip();
   return wavFrom(srv('/__yt/clip?url=') + `${encodeURIComponent(YTS.url)}&start=${YTS.a}&end=${YTS.b}`);
 }
 async function wavFrom(url) { const r = await fetch(url); if (!r.ok) { let m = 'erro ' + r.status; try { m = (await r.json()).error; } catch (e) {} throw new Error(m); } return ac.decodeAudioData(await r.arrayBuffer()); }
@@ -3753,16 +3790,16 @@ $('#bgVid').addEventListener('timeupdate', () => { const v = $('#bgVid'); if (BG
 $('#bgVid').addEventListener('loadedmetadata', () => { const v = $('#bgVid'); if (BG.ig && BG.a > 0) v.currentTime = BG.a; });
 async function ytStems() {
   await startAudio(); if (!YTS.info || ytStems.busy) return; const key = (YTS.local ? 'file:' + (YTS.info.title || '') : YTS.url) + '|' + YTS.a + '|' + YTS.b + '|' + STQ; if (YTX.key === key && YTX.st.length) { YTX.el = $('#ytX'); return ytxUI(); }
-  const ok = await fetch(srv('/__stems')).then((r) => r.json()).catch(() => ({})); if (!ok.ready) return ytStat('o Demucs não está instalado neste Mac (~/.local/share/fm1-stems)', 0, true);
+  const ok = await fetch(ssrv('/__stems')).then((r) => r.json()).catch(() => ({})); if (!ok.ready) return ytStat(stemsNo(), 0, true);
   if (YTS.b - YTS.a > 120) return ytStat(T('Para separar, escolha um trecho de até 2 min (o seu tem') + ' ' + mmss(YTS.b - YTS.a).replace(/\.\d$/, '') + '). ' + T('Separar leva cerca de 1 min para cada 10 s.'), 0, true);   // (the user) a long stretch would take very long on the Mac
   ytStat('enviando…', 2); ytEyes(true, 'separando os instrumentos…'); ytStems.busy = true; stqUI();
   try {
-    const { job, error } = YTS.local   // (the user) a video / file sent: its stretch as a WAV, split the same way
-      ? await fetch(srv('/__stems/wav?m=') + STQ, { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav(await ytAudio()) }).then((r) => r.json())
+    const { job, error } = YTS.local || onSite()   // (the user) a video / file sent: its stretch as a WAV, split the same way
+      ? await fetch(ssrv('/__stems/wav?m=') + STQ, { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav(await ytAudio()) }).then((r) => r.json())
       : await fetch(srv('/__stems'), { method: 'POST', body: JSON.stringify({ url: YTS.url, start: YTS.a, end: YTS.b, model: STQ }) }).then((r) => r.json()); if (error) throw new Error(error);
     const len = (YTS.b - YTS.a).toFixed(1), J = await stemsWait(job, (t2, pct) => ytStat(/^baixando/.test(t2) ? T('baixando o áudio do vídeo (só na 1ª vez)…') + ' ' + Math.round(pct) + '%' : /^separando/.test(t2) ? T('separando só o trecho de ') + len + ' s · ' + Math.round(pct) + '%' : t2, pct));
     ytStat(T('abrindo as faixas…'), 99); ytxStop(); YTX.st = [];
-    for (const [k, nm] of STEMS) if (J.stems[k]) YTX.st.push({ k, nm, buf: stemNorm(await wavFrom(srv(J.stems[k]))), sel: null });
+    for (const [k, nm] of STEMS) if (J.stems[k]) YTX.st.push({ k, nm, buf: stemNorm(await wavFrom(sfile(J.stems[k]))), sel: null });
     YTX.key = key; YTX.cr = ytCred(); YTX.el = $('#ytX'); xOpen(false); ytHistAdd(); ytStat(''); ytxUI();
   } catch (e) { ytStat('não deu: ' + e.message, 0, true); }
   ytEyes(false); ytStems.busy = false; stqUI();
@@ -3939,19 +3976,20 @@ async function stemsInto(J, mode) {
       for (let r = 0; r < 12 && r < sl.length - 1; r++) { const i = g * 12 + POS_OF_RANK[r], p = pads[i]; p.undo = p.buf; p.buf = cut(b, Math.floor(sl[r] * b.length), Math.ceil(sl[r + 1] * b.length)); p.start = 0; p.end = 1; p.sid = -1; p.slices = null; p.mode = 0; p.name = nm + ' ' + (r + 1); p.partLen = p.stemLen = p.buf.length; keepBuf(i); }
     }
 }
-async function stemsWait(job, show) { let J; const t0 = performance.now(); for (;;) { await new Promise((r) => setTimeout(r, 1000)); J = await fetch(srv('/__stems/' + job)).then((r) => r.json()); if (J.state === 'erro') throw new Error(J.error); show(J.state + ' · ' + Math.round(J.pct) + '% · ' + Math.round((performance.now() - t0) / 1000) + ' s', J.pct); if (J.state === 'pronto') return J; } }
+async function stemsWait(job, show) { let J; const t0 = performance.now(); for (;;) { await new Promise((r) => setTimeout(r, 1000)); J = await fetch(ssrv('/__stems/' + job)).then((r) => r.json()); if (J.state === 'erro') throw new Error(J.error); show((J.fila ? T('na fila') + ' (' + J.fila + ')' : J.state) + ' · ' + Math.round(J.pct) + '% · ' + Math.round((performance.now() - t0) / 1000) + ' s', J.pct); if (J.state === 'pronto') return J; } }
 async function padStems() {   // (the user) any pad's sound (its IN..OUT) split into drums, bass, voice and the rest: a window to hear each and send it where it should go
   if ($('#xM').classList.contains('on')) return xOpen(false);   // (the user) a second click closes the window
   if (YTX.key === 'pad' && YTX.st.length && cur().stemSrc === cur().buf && YTX.model === STQ) { YTX.el = $('#xList'); xOpen(true); return ytxUI(); }   // (the same pad again: the tracks already taken out)
   await startAudio(); const p = cur(); if (!p.buf) return toast('Pad vazio: segure o pad para gravar, ou carregue um arquivo.'); if (STP && !STP.err && STP.pct < 100) return toast('Já separando: espere terminar');
   if (p.stemLen === p.buf.length) return toast(T('Este pad já é uma parte separada: separe o som original (DESFAZER volta ao som de antes).'));
-  const ok = await fetch(srv('/__stems')).then((r) => r.json()).catch(() => ({})); if (!ok.ready) return toast('o Demucs não está instalado neste Mac (~/.local/share/fm1-stems)');
+  const ok = await fetch(ssrv('/__stems')).then((r) => r.json()).catch(() => ({})); if (!ok.ready) return toast(stemsNo());
+  if (onSite() && (p.end - p.start) * p.buf.duration > 150) return toast(T('Para separar no site, use um som de até 2 min 30 s (corte com IN e OUT).'));
   const n = p.buf.length, a = Math.floor(p.start * n), e = Math.ceil(p.end * n), src = a > 0 || e < n ? cut(p.buf, a, e) : p.buf; Object.defineProperty(p, 'stemSrc', { value: p.buf, writable: true, configurable: true, enumerable: false });
   const show = (t, pct, err) => { STP = { t, pct, err }; }; show('enviando…', 2); $$('[data-tool=stems]').forEach((b) => b.classList.add('on'));
   try {
-    stqUI(); const { job, error } = await fetch(srv('/__stems/wav?m=') + STQ, { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav(src) }).then((r) => r.json()); if (error) throw new Error(error);
+    stqUI(); const { job, error } = await fetch(ssrv('/__stems/wav?m=') + STQ, { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav(src) }).then((r) => r.json()); if (error) throw new Error(error);
     const J = await stemsWait(job, show); show(T('abrindo as faixas…'), 99); ytxStop(); const st = [];
-    for (const [k, nm] of STEMS) if (J.stems[k]) st.push({ k, nm, buf: stemNorm(await wavFrom(srv(J.stems[k]))), sel: null });
+    for (const [k, nm] of STEMS) if (J.stems[k]) st.push({ k, nm, buf: stemNorm(await wavFrom(sfile(J.stems[k]))), sel: null });
     YTX.st = st; YTX.key = 'pad'; YTX.model = STQ; YTX.cr = p.cr || null; YTX.el = $('#xList'); $('#xTitle').textContent = T('Instrumentos de ') + padLbl(gi()) + (p.name ? ' · ' + p.name : ''); xOpen(true); ytxUI();
     show(T('pronto: escolha para onde vai cada instrumento'), 100); setTimeout(() => { STP = null; }, 4000);
   } catch (er) { show('não deu: ' + er.message, 100, true); setTimeout(() => { STP = null; }, 8000); }
@@ -4084,6 +4122,8 @@ if (matchMedia('(max-width: 760px)').matches) document.body.appendChild($('#mtp'
 
 $('#fmSendB').onclick = fmStart; $('#fmClose').onclick = () => { if (FMA.phase !== 'send') $('#fmM').classList.remove('on'); };
 if (!ONLINE) document.body.classList.add('local-ok');   // (the hub: the engine is here)
+if (TABCAP) document.body.classList.add('tab-ok');
+if (STEMS_SITE) fetch(STEMS_SITE).then((r) => r.json()).then((j) => { if (j && j.ready) document.body.classList.add('stems-ok'); }).catch(() => {});   // (the user) the site's own separation, when its server answers
 if (ONLINE) {   // (the user) online: is serve.py running on this Mac? then YouTube, the splitting and the whole sound library come on
   const c = new AbortController(); setTimeout(() => c.abort(), 2500);
   fetch('http://localhost:5217/__stems', { signal: c.signal }).then((r) => r.json()).then((j) => { if (j && 'ready' in j) { API = 'http://localhost:5217'; document.body.classList.add('local-ok'); toast('Motor local conectado: YouTube, separação e os sons do Mac'); } }).catch(() => {});

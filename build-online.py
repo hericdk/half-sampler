@@ -124,10 +124,10 @@ def main():
     (OUT / 'sons').mkdir(parents=True)
     s = (HUB / 'index.html').read_text()
     s = s.replace('<script src="sampler-i18n.js"></script>', '<script>window.SAMPLER_ONLINE = true;</script>\n<script src="sampler-i18n.js"></script>', 1)
-    s = s.replace('</style>', 'body:not(.local-ok) [data-srv] { display: none !important; }   /* (shown when serve.py runs on the Mac) */\n</style>', 1)
+    s = s.replace('</style>', 'body:not(.local-ok) [data-srv]:not([data-srv=stems]):not([data-srv=yt]) { display: none !important; }   /* (shown when serve.py runs on the Mac) */\nbody:not(.local-ok):not(.tab-ok) [data-srv=yt] { display: none !important; }   /* (YouTube by its own player: Chrome / Edge on a computer)   /* (shown when serve.py runs on the Mac) */\nbody:not(.local-ok):not(.stems-ok) [data-srv=stems] { display: none !important; }   /* (the separation: the Mac or this site\'s server) */\n</style>', 1)
     s = s.replace('<head>', '<head>\n' + GA, 1)   # (the user) Google Analytics, on the published copy only
     urlm = {c: {k: M[k] for k in ('title', 'desc', 'locale', 'ogt', 'ogd', 'twd', 'alt', 'img')} for c, M in LANG_META.items()}
-    s = s.replace('<script>window.SAMPLER_ONLINE = true;</script>', '<script>window.SAMPLER_ONLINE = true; window.SAMPLER_URL_LANG = ' + json.dumps(urlm, ensure_ascii=False) + ';</script>', 1)
+    s = s.replace('<script>window.SAMPLER_ONLINE = true;</script>', '<script>window.SAMPLER_ONLINE = true; window.SAMPLER_STEMS = "/api/stems"; window.SAMPLER_URL_LANG = ' + json.dumps(urlm, ensure_ascii=False) + ';</script>', 1)
     for a, b in (('src="vis/', 'src="/vis/'), ('src="sampler-i18n.js"', 'src="/sampler-i18n.js"'), ("'sons/sons.json'", "'/sons/sons.json'"), ("ONLINE && !API ? 'sons/'", "ONLINE && !API ? '/sons/'")):   # (the same files from any language's address)
         if a not in s:
             raise SystemExit('não achei: ' + a)

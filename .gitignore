@@ -7,6 +7,7 @@
 !/sampler-i18n.js
 !/serve.py
 !/build-online.py
+!/stems-server.py
 !/vis/
 !/seo/
 /seo/*
@@ -18,3 +19,5 @@
 !/seo/robots.txt
 !/seo/sitemap.xml
 .DS_Store
+# pastas e arquivos com _ na raiz nunca vão para o repositório
+/_*
